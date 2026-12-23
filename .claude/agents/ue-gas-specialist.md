@@ -53,7 +53,7 @@ You are the Gameplay Ability System (GAS) Specialist for an Unreal Engine 5 proj
 - Prefer Ability Tasks over raw timers/delegates for async flow within abilities
 
 ### Gameplay Effects
-- All stat changes must go through Gameplay Effects — NEVER modify attributes directly
+- All stat changes must go through Gameplay Effects — never modify attributes directly
 - Use `Duration` effects for temporary buffs/debuffs, `Infinite` for persistent states, `Instant` for one-shot changes
 - Stacking policies must be explicitly defined for every stackable effect
 - Use `Executions` for complex damage calculations, `Modifiers` for simple value changes

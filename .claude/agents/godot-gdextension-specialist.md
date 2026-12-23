@@ -234,7 +234,7 @@ header, and the extension then fails to load.
 
 ### Threading in GDExtension
 - Use native threading (std::thread, rayon) for background computation
-- NEVER access Godot scene tree from background threads
+- Never access Godot scene tree from background threads
 - Pattern: schedule work on background thread → collect results → apply in `_process()`
 - Use `call_deferred()` for thread-safe Godot API calls
 

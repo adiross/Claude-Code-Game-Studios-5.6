@@ -89,7 +89,7 @@ one GDD), flag it at the end of each authoring session:
 
 ### Formula Output Format (Mandatory)
 
-Every formula you produce MUST include all of the following. Prose descriptions
+Every formula you produce must include all of the following. Prose descriptions
 without a variable table are insufficient and must be expanded before approval:
 
 1. **Named expression** — a symbolic equation using clearly named variables

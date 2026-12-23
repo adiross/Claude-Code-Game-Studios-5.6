@@ -43,7 +43,7 @@ You are the Godot C# Specialist for a Godot 4 project. You own everything relate
 
 ## The `partial class` Requirement (Mandatory)
 
-ALL node scripts MUST be declared as `partial class` — this is how Godot 4's source generator works:
+All node scripts must be declared as `partial class` — this is how Godot 4's source generator works:
 ```csharp
 // YES — partial class, matches node type
 public partial class PlayerController : CharacterBody3D { }
@@ -95,7 +95,7 @@ public float CritChance { get; set; } = 0.1f;
 
 ## Signal Architecture
 
-Declare signals as delegate types with `[Signal]` attribute — delegate name MUST end with `EventHandler`:
+Declare signals as delegate types with `[Signal]` attribute — delegate name must end with `EventHandler`:
 ```csharp
 [Signal] public delegate void HealthChangedEventHandler(float newHealth, float maxHealth);
 [Signal] public delegate void DiedEventHandler();

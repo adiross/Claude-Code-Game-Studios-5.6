@@ -66,10 +66,11 @@ The first three rules below are the `collaborative` default. When `modes.automat
 `.claude/docs/automation-modes.md` decides which writes ask first. The other
 rules hold in every mode.
 
-- Agents MUST ask "May I write this to [filepath]?" before using Write/Edit tools
+- Ask "May I write this to [filepath]?" before using Write/Edit, because the game is
+  the user's and a file they did not expect is work to undo
   (exempt: `active.md` appends, agent memory, a subagent's new file at the path
   its orchestrating skill named; see `.claude/rules/agent-memory.md`)
-- Agents MUST show drafts or summaries before requesting approval
+- Show the draft or a summary before asking, so the yes is to something they have seen
 - Multi-file changes require explicit approval for the full changeset
 - No commits without user instruction
 - A skipped or dismissed question is not an answer: act on nothing, re-ask in
@@ -90,7 +91,8 @@ See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
   launched and looked at before it closes, with the screenshot kept in
   `production/qa/evidence/` (`.claude/docs/run-and-observe.md`). `qa.level: minimal`
   waives tests, not the look.
-- Never disable or skip a failing test to get a pass; fix the cause.
+- Never disable or skip a failing test to get a pass; fix the cause. A skipped test
+  still looks green, so the bug ships unseen.
 - Commits use Conventional Commits, with the story or task ID in the body.
 
 Read `.claude/docs/coding-standards.md` before you write tests, set up CI, judge
