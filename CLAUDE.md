@@ -1,7 +1,6 @@
 # Claude Code Game Studios -- Game Studio Agent Architecture
 
-Indie game development managed through 49 coordinated Claude Code subagents.
-Each agent owns a specific domain, enforcing separation of concerns and quality.
+Indie game development managed through 49 Claude Code subagents, each owning one domain.
 
 ## Technology Stack
 
@@ -13,10 +12,24 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 > **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
 > dedicated sub-specialists. Use the set matching your engine.
-
 ## Project Structure
 
-@.claude/docs/directory-structure.md
+Code and tests go where the engine's toolchain compiles them:
+
+| `engine.name` | Code root | Test root |
+|---|---|---|
+| Godot, Web | `src/` | `tests/unit/`, `tests/integration/` |
+| Unity | `Assets/` | `Assets/Tests/EditMode/`, `Assets/Tests/PlayMode/` |
+| Unreal | `Source/<Module>/` | `Source/<Module>/Private/Tests/` |
+
+Read `src/…` or `tests/unit/…` anywhere as this table's row for the engine;
+`engine.code_root` and `engine.test_root` override it. The full map, with the
+reasons: `.claude/docs/directory-structure.md`.
+
+`project.yaml` is the config store (engine, specialists, naming, platform,
+performance, modes), resolved via `resolve_config`
+(`.claude/docs/config-resolution.md`). `.claude/docs/technical-preferences.md` is
+the legacy fallback for a key it lacks.
 
 ## Engine Version Reference
 
@@ -27,25 +40,31 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
      that need the pinned version read that file on demand either way. -->
 
 
-## Technical Preferences
-
-`project.yaml` at the repo root is the primary config store — engine, specialists,
-naming, platform, performance, modes. Skills resolve it via `resolve_config`
-(see `.claude/docs/config-resolution.md`).
-
-`.claude/docs/technical-preferences.md` is the **legacy fallback**, read on demand
-when a key is absent from `project.yaml`. It is not imported here: before
-`/setup-engine` runs it is almost entirely `[TO BE CONFIGURED]` placeholders, and
-after it runs `project.yaml` holds the real values.
-
 ## Coordination Rules
 
-@.claude/docs/coordination-rules.md
+- Directors delegate to leads, leads to specialists. Don't skip a tier for a
+  complex decision.
+- An agent changes files outside its own directories only when delegated to.
+  `producer` coordinates a change that crosses domains.
+- Disagreements go to the shared parent, else `creative-director` (design) or
+  `technical-director` (technical).
+- Read a GDD, ADR or the art bible by section: Grep `^#`, then Read that range.
+  `validate-read.sh` refuses a whole-file read over 40 KB.
+- Never file, open or comment on an issue or pull request in an engine, plugin or
+  vendor repository, even when asked. Write a draft and the user submits it.
+
+Before orchestrating several agents, or choosing a model for one, read
+`.claude/docs/coordination-rules.md`.
 
 ## Collaboration Protocol
 
 **User-driven collaboration, not autonomous execution.**
 Every task follows: **Question -> Options -> Decision -> Draft -> Approval**
+
+The first three rules below are the `collaborative` default. When `modes.automation`
+(`project.local.yaml`, then `project.yaml`) is `guided` or `autonomous`,
+`.claude/docs/automation-modes.md` decides which writes ask first. The other
+rules hold in every mode.
 
 - Agents MUST ask "May I write this to [filepath]?" before using Write/Edit tools
   (exempt: `active.md` appends, agent memory, a subagent's new file at the path
@@ -65,7 +84,19 @@ See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
 
 ## Coding Standards
 
-@.claude/docs/coding-standards.md
+- Gameplay values live in config or data files, never in code. Public APIs get doc
+  comments. Inject dependencies rather than reaching for singletons.
+- A parse check is not a run: a story that changes something the player can see is
+  launched and looked at before it closes, with the screenshot kept in
+  `production/qa/evidence/` (`.claude/docs/run-and-observe.md`). `qa.level: minimal`
+  waives tests, not the look.
+- Never disable or skip a failing test to get a pass; fix the cause.
+- Commits use Conventional Commits, with the story or task ID in the body.
+
+Read `.claude/docs/coding-standards.md` before you write tests, set up CI, judge
+test evidence or close a story: it holds the evidence each story type needs and
+which gates block. `modes.workflow` sets how many ADRs and GDD sections are
+required (`.claude/docs/workflow-modes.md`).
 
 ## Context Management
 

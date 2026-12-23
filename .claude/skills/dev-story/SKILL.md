@@ -24,8 +24,8 @@ result parses and looks right, and hands off.
 
 **Writes** (each after an ask that names it): the story's `Status`, `Last Updated`
 and `## Files`, and its `production/sprint-status.yaml` entry. The programmer agents
-write the code and tests under the code root and test root
-(`.claude/docs/code-root-resolution.md`). The session checkpoint and the evidence
+write the code and tests under the code root and test root, after one ask for the
+whole set (Phase 5; `.claude/docs/code-root-resolution.md`). The session checkpoint and the evidence
 stamp are written without an ask.
 **Next:** `/story-done [story-path]`; at `standard` and `full`, `/code-review
 [files]` first. `/dev-story` and `/story-done` start only when the person types them, so never offer to start one as an option: print it as a line to type.
@@ -41,7 +41,7 @@ Checklist (copy it and tick as you go):
 - [ ] Phase 2: prerequisites checked (ADR, manifest, dependencies)
 - [ ] Phase 3: story marked In Progress (one ask)
 - [ ] Phase 4: programmer and engine specialist chosen
-- [ ] Phase 5: work handed out with a full brief
+- [ ] Phase 5: work handed out with a full brief, one ask for the code files
 - [ ] Phase 6: finished? parse check, run and look, one Run result line; a grown game's same-seed run
 - [ ] Phase 7: summary, ## Files, checkpoint, closing block
 ```
@@ -198,6 +198,21 @@ paste whole documents into it.
 passed — it does not exist at this tier; do not go looking for it", and tell the
 user one line before handing out: `Briefing omits: [inputs] — implementing against
 the acceptance criteria and the [GDD | brief].`
+
+**One ask for the code.** Source and test files are outside the agents' bounded write
+exception, so settle their approval here, by the `automation` line above:
+
+- `collaborative`: tell the agent to return the files it will create or change, one
+  line each on what changes, and to write nothing yet. Ask once for the whole set:
+  "May I have [agent] write these [N] files?", with the list above the question. On
+  yes, resume the agent: tell it the user approved those files, by path.
+- `guided`: the same, but ask only for the new files; edits to existing files go
+  ahead after the list is shown. No new files: no ask.
+- `autonomous`: no ask. Tell the agent to write, and log it via `log_decision`.
+
+A file that was not on the approved list, a later fix's included, needs its own ask
+under the same rule; a fix inside an approved file does not. Declined: write no code,
+report the story BLOCKED (Phase 7) with the reason the user gave.
 
 **Then hand the engine check to the specialist** once the programmer reports.
 Brief: check the changed files for engine-API use that is wrong or changed in

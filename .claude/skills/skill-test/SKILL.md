@@ -310,9 +310,9 @@ the agent file, and the test spec file, completely.
 
 **Evaluate against what the model running it can see.** A skill runs in a
 session, and a spawned agent in its own context, and both have the project's
-`CLAUDE.md` loaded along with every file it imports on an `@path` line (a
-spawned agent quotes `coordination-rules.md` word for word without reading it).
-Read those files too. A rule stated there counts for every skill and agent —
+`CLAUDE.md` loaded along with every file it imports on an `@path` line. It also
+names docs to read for a kind of work, such as `.claude/docs/coding-standards.md`.
+Read those files too. A rule stated there counts for every skill and agent doing that work —
 cite the file it came from. Where the skill's or agent's own file contradicts
 it, the own file wins: it is the more specific instruction.
 
@@ -480,7 +480,7 @@ name the missing section, and never borrow another category's metrics.
 Read the skill's `SKILL.md` and every file in its `references/` folder, or the
 agent's `.claude/agents/[name].md`, fully,
 and the project context Phase 2B Step 3 describes — a metric met by a rule in
-`CLAUDE.md` or a file it imports is met, citing that file. Its rule for
+`CLAUDE.md`, or a file it imports or names for that work, is met, citing that file. Its rule for
 redirect and escalation cases decides the domain, deferral and escalation
 metrics too (D2, D3, L2, S1–S3, O2).
 
