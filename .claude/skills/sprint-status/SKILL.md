@@ -15,7 +15,7 @@ model: haiku
 
 This is a fast situational awareness check, not a sprint review. It reads the
 current sprint plan and story files, scans for status markers, and produces a
-concise snapshot in under 30 lines. For detailed sprint management, use
+concise snapshot. For detailed sprint management, use
 `/sprint-plan update` or `/milestone-review`.
 
 **This skill is read-only.** It never proposes changes, never asks to write
@@ -133,14 +133,14 @@ After collecting status for all stories, check each IN PROGRESS story for stalen
   Grep pattern="\*{0,2}(Last Updated|Updated|last-updated|updated_at)\*{0,2}[[:space:]]*:" glob="production/epics/**/story-*.md" output_mode="content"
   ```
   That one pattern accepts every field-name variant. A story with no match has
-  **no date**, which is not the same as being stale — report it as "never
-  stamped" and do not compute an age for it.
+  **no date**, which is not the same as being stale — note "no
+  timestamp — cannot check staleness" and do not compute an age for it.
 
 > **The `\*{0,2}` wrappers are why this works at all.** `/create-stories` emits
 > `> **Last Updated**: …`, so a pattern requiring `:` immediately after the word
-> matches no story. Combined with the "no match = never stamped" rule directly
-> above, that failure is silent: every in-progress story reports as never
-> stamped and stale-story detection never fires. Do not use a bare `Updated:`
+> matches no story. Combined with the "no match = no timestamp" rule directly
+> above, that failure is silent: every in-progress story reports as having
+> no timestamp and stale-story detection never fires. Do not use a bare `Updated:`
 > anchor.
 - Calculate days since that date using today's date.
 - If the date is more than 4 days ago, flag the story as **STALE**. (4-day threshold accounts for weekends — a story last touched on Friday won't appear stale until Wednesday.)
@@ -150,7 +150,7 @@ After collecting status for all stories, check each IN PROGRESS story for stalen
 STALE stories are included in the output table and collected into an "Attention Needed"
 section (see Phase 5 output format).
 
-**Stale story escalation**: If any IN PROGRESS story is flagged STALE (no progress in 4+ days), the burndown verdict
+**Stale story escalation**: If any IN PROGRESS story is flagged STALE (last updated more than 4 days ago), the burndown verdict
 is upgraded to at least **At Risk** — even if the completion percentage is within the normal
 On Track window. Record this escalation reason: "At Risk — [S] stale story(ies): [title]
 ([D] days)[, …]" — [S] is how many stories are STALE, and each is named with its own [D],
@@ -180,7 +180,7 @@ At Risk / Behind: unknown — sprint dates not found."
 
 ## 5. Output
 
-Keep the output concise. The story status table is mandatory — do not truncate it. Aim for under 50 lines total; omit the Emerging Risks section if nothing notable was found. Use this format:
+Keep the output concise. The story status table is mandatory — do not truncate it. Omit the Emerging Risks section if nothing notable was found. Use this format:
 
 ```markdown
 ## Sprint [N] Status — [Today's Date]
