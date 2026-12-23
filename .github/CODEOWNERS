@@ -3,14 +3,19 @@
 # Last match wins. Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
 # Default owner for everything
-*                           @Donchitos
+*                           @adiross
 
 # Core configuration — owner review required
-CLAUDE.md                   @Donchitos
-.claude/                    @Donchitos
-settings.json               @Donchitos
+CLAUDE.md                   @adiross
+.claude/                    @adiross
+settings.json               @adiross
 
 # Skills and agents — high-impact, review carefully
-.claude/skills/             @Donchitos
-.claude/agents/             @Donchitos
-.claude/hooks/              @Donchitos
+.claude/skills/             @adiross
+.claude/agents/             @adiross
+.claude/hooks/              @adiross
+
+# What decides whether a change passes
+.github/                    @adiross
+scripts/check.sh            @adiross
+REVIEW.md                   @adiross

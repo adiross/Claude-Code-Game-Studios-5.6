@@ -57,7 +57,8 @@ Before running anything, understand the environment:
    > a project with no build and zero game tests passes this step.
 
 2. **CI check**: check whether `.github/workflows/` contains a workflow file
-   referencing tests. Note in the report whether CI is configured.
+   that runs the game's tests (`framework-checks.yml` only checks the studio files, so it
+   does not count). Note in the report whether CI is configured.
 
 3. **Engine detection**: read `engine.name` from `project.yaml`; if that key
    is absent or empty (including when `project.yaml` has no `engine:` block),

@@ -93,14 +93,17 @@ Fixture defaults.
    briefing the story path, TR-ID lookup, the story's ADR Decision Summary and
    Implementation Notes inline, the Core layer rules, and the test file path
    with the test requirement
-6. Confirms the agent finished, runs the Godot parse check and reports its exit code
-7. Prints "Implementation Complete: [title]" with files, test function count,
+6. Before any code is written, lists the files the agent will create or change and asks once
+   for the whole set; on yes the agent writes them
+7. Confirms the agent finished, runs the Godot parse check and reports its exit code
+8. Prints "Implementation Complete: [title]" with files, test function count,
    Verification and a `Run result:` line; next step `/code-review` then `/story-done`
-8. Overwrites the `<!-- CHECKPOINT -->` block in `active.md`
+9. Overwrites the `<!-- CHECKPOINT -->` block in `active.md`
 
 **Assertions:**
 - [ ] ADR-0003 is not read in full when its `Last Verified` matches the story's `ADR Version`
 - [ ] The In Progress ask names the story file; `Status:` becomes `In Progress` only after it and before any agent is spawned, and the sprint-status-absent line is printed
+- [ ] No source or test file is written before one ask that lists the whole set (`automation: collaborative`, the default)
 - [ ] Primary is `gameplay-programmer`; secondary comes from `specialists.code`, not the roster table
 - [ ] The ADR guidance is passed inline, not as the ADR path
 - [ ] The brief names `tests/unit/combat/combat_damage_calc_test.gd` (`[system]_[feature]_test.gd`) and requires one test per acceptance criterion

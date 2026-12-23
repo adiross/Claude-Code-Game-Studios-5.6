@@ -16,7 +16,7 @@ The 8 GDD sections, in order:
 
 **How many are REQUIRED depends on `modes.workflow`** — all 8 at `full`; 5 at
 `standard` (Overview, Detailed Rules, Edge Cases, Dependencies, Acceptance
-Criteria, plus Formulas when the system has math); none at `minimal`, where
+Criteria, plus Formulas when the system defines numeric rules); none at `minimal`, where
 `design/game-brief.md` is the design record instead of a GDD. Resolve the tier
 before flagging a section as missing — see `.claude/docs/workflow-modes.md`.
 

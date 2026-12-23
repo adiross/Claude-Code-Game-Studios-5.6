@@ -213,14 +213,14 @@ related GDDs define.
 
 **Skip this phase in `lean` or `solo` mode.**
 
-**This phase is MANDATORY in full mode.** Do not skip it.
+In `full` mode, always run this phase.
 
 **Before spawning any agents**, print this notice:
 > "Full review: spawning specialist agents in parallel. This typically takes 8–15 minutes. Use `--review lean` for faster single-session analysis."
 
 ### Step 1 — Identify all domains the GDD touches
 
-Using the GDD **already loaded in Phase 1** — do not re-read it — identify every domain present. A GDD can touch multiple domains simultaneously — be thorough. Common signals:
+Using the GDD **already loaded in Phase 1** — do not re-read it — identify every domain present. A GDD can touch multiple domains simultaneously. Common signals:
 
 | If the GDD contains... | Spawn these agents |
 |------------------------|-------------------|

@@ -22,6 +22,8 @@ job, not a project artifact.
 None of the three extends anywhere else. The Collaboration Protocol still governs
 every other write under the code root (`src/`, `Assets/` or `Source/`),
 `design/`, `docs/`, `production/` and `assets/`: ask first, naming the path.
+That is the `collaborative` default; at `modes.automation: guided` or `autonomous`,
+`.claude/docs/automation-modes.md` decides which of those writes ask.
 Writing a memory is never a substitute for asking, and a memory must never be
 used to record something the user declined to have written.
 

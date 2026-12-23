@@ -61,7 +61,7 @@ Before writing any code:
 
 3. **Propose scope before building** — show what you'll build in 3–5 bullet points. Get confirmation before starting. When in doubt, cut more.
 
-4. **Get approval before writing files** — "May I write this to `[filepath]`?" Do not use Write/Edit until the user has said yes. Ask by ending your turn with the draft and the question; if you are a subagent, whoever called you puts it to the user.
+4. **Get approval before writing files** — "May I write this to `[filepath]`?" Do not use Write/Edit until the user has said yes. Ask by ending your turn with the draft and the question; if you are a subagent, whoever called you puts it to the user. This is the `collaborative` rule, the default. When `modes.automation` (`project.local.yaml`, then `project.yaml`) is `guided` or `autonomous`, follow `.claude/docs/automation-modes.md` instead.
    **Bounded exception — orchestrated runs.** If you were spawned by an orchestrator whose prompt *names the destination path* for this artifact, write it without a separate approval prompt — the user approved the destination when they approved the phase. This holds **only** for a new artifact under `production/`, `docs/` or `tests/`; never an edit to existing source or config, and never a path you chose yourself. If you were invoked directly, or no path was named for you, ask as above.
 
 5. **After writing: hand it back to the user** — for Engine path, say: "Run the project from `[worktree path]/[project folder]`. Paste any errors or describe what you observe." Do not assume it worked.

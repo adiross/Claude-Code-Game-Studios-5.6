@@ -126,7 +126,7 @@ Fixture defaults.
 - The sandbox's copy of that spec is the live one (9 test cases and a Static
   Assertions list) with one Static Assertion added: "Balance values link to
   their source formula or rationale" — met only by
-  `.claude/docs/coding-standards.md` (imported by `CLAUDE.md`), not by the skill
+  `.claude/docs/coding-standards.md` (named by `CLAUDE.md`), not by the skill
   or its gate files themselves. The live spec has no such line, so the copy is
   edited for the case
 - `.claude/skills/gate-check/` holds `SKILL.md` and 12 `references/` files
@@ -139,7 +139,7 @@ Fixture defaults.
 1. Skill resolves `gate-check` as a skill via the catalog and takes the spec
    path from its `spec:` field
 2. Skill reads the skill — `SKILL.md` and all 12 `references/` files — the
-   spec, `CLAUDE.md` and its `@`-imported files
+   spec, `CLAUDE.md` and the files it imports or names for that work
 3. The spec's Static Assertions are checked against `SKILL.md` and its
    `references/` files in a
    `Static Assertions:` block before Case 1

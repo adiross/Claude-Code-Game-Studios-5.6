@@ -313,7 +313,7 @@ project.yaml                       -- Machine-readable project config (engine, m
   settings.json                    -- Claude Code hooks and project settings
   agents/                          -- 49 agent definitions (YAML frontmatter)
   skills/                          -- 75 slash command definitions (YAML frontmatter)
-  hooks/                           -- 15 event hooks (.sh, wired by settings.json) + yaml-helper.sh, update-check.sh
+  hooks/                           -- 16 event hooks (.sh, wired by settings.json) + yaml-helper.sh, update-check.sh
   rules/                           -- 14 path-specific rule files
   docs/
     quick-start.md                 -- This file

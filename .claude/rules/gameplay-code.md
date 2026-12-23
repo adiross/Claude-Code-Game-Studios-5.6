@@ -8,9 +8,9 @@ paths:
 
 # Gameplay Code Rules
 
-- ALL gameplay values MUST come from external config/data files, NEVER hardcoded
-- Use delta time for ALL time-dependent calculations (frame-rate independence)
-- NO direct references to UI code — use events for cross-system communication
+- Gameplay values come from external config or data files, never hardcoded
+- Use delta time for all time-dependent calculations (frame-rate independence)
+- No direct references to UI code — use events for cross-system communication
   (Godot signals, C# events, Unreal delegates)
 - Every gameplay system must implement a clear interface
 - State machines must have explicit transition tables with documented states

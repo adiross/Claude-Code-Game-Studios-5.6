@@ -28,6 +28,6 @@ ADR Dependencies, Engine Compatibility, GDD Requirements Addressed
 ## Engine Reference (`docs/engine-reference/`)
 
 Version-pinned engine API snapshots. **Always check here before using any
-engine API** — the LLM's training data predates the pinned engine version.
+engine API** — training data may not cover the pinned version reliably.
 
 Current engine: see `docs/engine-reference/<engine>/VERSION.md` (`<engine>` is `godot`, `unity`, `unreal` or `web`, matching `engine.name` in `project.yaml`)
