@@ -220,7 +220,7 @@ project.yaml                        # Project settings: engine, modes, goal
   settings.json                     # Hooks, permissions, safety rules
   agents/                           # 49 agent definitions (markdown + YAML frontmatter)
   skills/                           # 75 skills, plus three old names (a subdirectory each)
-  hooks/                            # 18 scripts (bash) — 15 event hooks, two helpers they
+  hooks/                            # 19 scripts (bash) — 16 event hooks, two helpers they
                                     #   source (yaml-helper.sh, update-check.sh), and one
                                     #   opt-in diagnostic you wire yourself
   scripts/                          # Helper scripts the skills and hooks run; each .sh has --help
@@ -242,6 +242,8 @@ design/                             # The game brief, GDDs, narrative docs, leve
 docs/                               # Technical documentation, ADRs, engine references
 tests/                              # Test suites (unit, integration, performance, playtest)
 tools/                              # Build and pipeline tools
+scripts/check.sh                    # Checks on the studio files, run by CI and the cloud stop hook
+REVIEW.md                           # What a reviewer of this repo should look for
 production/                         # Sprint plans, milestones, release tracking
 studio-tests/                       # QA for the skills and agents themselves — see below
 ```
@@ -280,6 +282,7 @@ It tests the *framework*, never your game — game tests live in `tests/`.
 | `pre-compact.sh` | Before compaction | Logs the compaction (its output does not reach Claude — `session-start.sh` restores context afterwards) |
 | `notify.sh` | Permission prompt, or idle about a minute | Shows Windows toast notification via PowerShell |
 | `session-stop.sh` | Every response end, in the background | Archives `active.md` to session log and records git activity |
+| `on-stop.sh` | Every response end, cloud sessions only | Runs `scripts/check.sh`; when it fails, sends Claude back to fix it, up to three tries |
 | `log-agent.sh` | Agent spawned | Audit trail start — logs subagent invocation |
 | `log-agent-stop.sh` | Agent stops | Audit trail stop — completes subagent record |
 | `validate-agent-artifact.sh` | Agent stops | Warns when a subagent stops without writing the file its brief named |
@@ -287,7 +290,7 @@ It tests the *framework*, never your game — game tests live in `tests/`.
 
 > **Note**: `validate-commit.sh`, `validate-push.sh`, `validate-read.sh`, `validate-write.sh`, `validate-registry.sh`, `validate-assets.sh` and `validate-skill-change.sh` fire on every Bash, PowerShell, Read, Write or Edit tool call and exit immediately (exit 0) when the command or file path is not relevant. This is normal hook behavior — not a performance concern.
 
-**Permission rules** in `settings.json` auto-allow test runs and the framework's read-only helper scripts, and block dangerous operations (force push, `rm -rf`, reading `.env` files) in both the Bash and PowerShell tools. Read-only commands such as `git status`, `git log` and `ls` need no rule: Claude Code runs them without asking. The `git` rules match anywhere after `git`, so a git command whose text only mentions `push` followed later by ` +` or ` -f`, `clean` followed by ` -f`, or `reset` followed by `--hard` — a commit message such as `git commit -m "push + pull"` included — is denied too: reword the message.
+**Permission rules** in `settings.json` auto-allow the framework's read-only helper scripts, and block dangerous operations (force push, `rm -rf`, `git checkout --`, `git stash drop`, `gh pr merge`, reading `.env` files) in both the Bash and PowerShell tools. Read-only commands such as `git status`, `git log` and `ls` need no rule: Claude Code runs them without asking. The `git` rules match anywhere after `git`, so a git command whose text only mentions `push` followed later by ` +` or ` -f`, `clean` followed by ` -f`, or `reset` followed by `--hard` — a commit message such as `git commit -m "push + pull"` included — is denied too: reword the message.
 
 ### Path-Scoped Rules
 

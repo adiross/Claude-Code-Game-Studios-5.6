@@ -11,8 +11,6 @@
     "defaultMode": "default",
     "allow": [
       "Bash(dir *)",
-      "Bash(python -m pytest *)",
-      "Bash(py -m pytest *)",
       "Bash(bash .claude/scripts/artifact-check.sh *)",
       "Bash(bash .claude/scripts/adr-status.sh *)",
       "Bash(bash .claude/scripts/adr-dep-graph.sh *)",
@@ -113,6 +111,9 @@
       "Bash(git *clean* -qXdf*)",
       "Bash(git *clean* -Xdqf*)",
       "Bash(git *clean* -Xqdf*)",
+      "Bash(git checkout -- *)",
+      "Bash(git stash drop*)",
+      "Bash(gh pr merge *)",
       "Bash(sudo *)",
       "Bash(chmod 777*)",
       "Read(**/.env*)",
@@ -171,6 +172,9 @@
       "PowerShell(git *clean* -qXdf*)",
       "PowerShell(git *clean* -Xdqf*)",
       "PowerShell(git *clean* -Xqdf*)",
+      "PowerShell(git checkout -- *)",
+      "PowerShell(git stash drop*)",
+      "PowerShell(gh pr merge *)",
       "PowerShell(Get-Content *.env*)",
       "PowerShell(*>.env*)"
     ]
@@ -285,6 +289,11 @@
             "command": "echo `# <#` >/dev/null; bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-stop.sh\"; exit $? #> ; exit 0",
             "timeout": 10,
             "async": true
+          },
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null; bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"; exit $? #> ; exit 0",
+            "timeout": 60
           }
         ]
       }

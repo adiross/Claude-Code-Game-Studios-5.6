@@ -12,6 +12,7 @@
 │   └── engine-reference/        # Curated engine API snapshots (version-pinned)
 ├── tests/                       # Game test suites (unit, integration, performance, playtest)
 ├── tools/                       # Build and pipeline tools (ci, build, asset-pipeline)
+├── scripts/check.sh             # Checks on the studio files, run by CI and the cloud stop hook
 ├── prototypes/                  # One-shot games, throwaway prototypes (outside the code root)
 ├── production/                  # Production management (sprints, milestones, releases)
 │   ├── session-state/           # Ephemeral session state (active.md — gitignored)

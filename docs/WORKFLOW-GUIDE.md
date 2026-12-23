@@ -3,7 +3,7 @@
 > **How to go from zero to a shipped game using the Agent Architecture.**
 >
 > This guide walks you through every phase of game development using the
-> 49-agent system, 75 slash commands, and 15 automated hooks. It assumes you
+> 49-agent system, 75 slash commands, and 16 automated hooks. It assumes you
 > have Claude Code installed and are working from the project root.
 >
 > The pipeline has 7 phases. At `rigor: standard` and `full`, each phase has
@@ -1411,7 +1411,7 @@ Tier 3 (Specialists):  gameplay-programmer, engine-programmer,
 
 ### Automated Hooks (Safety Net)
 
-The system has 15 hooks that run automatically:
+The system has 16 hooks that run automatically:
 
 | Hook | Trigger | What It Does |
 |------|---------|-------------|
@@ -1430,6 +1430,7 @@ The system has 15 hooks that run automatically:
 | `log-agent-stop.sh` | Agent stop | Completes agent audit trail (start + stop) |
 | `validate-agent-artifact.sh` | Agent stop | Warns when a subagent stops without writing the file its brief named |
 | `session-stop.sh` | **Every response ends** | Session logging and the subagent spawn tally, in the background. Despite the name it fires once per response, not once per session. |
+| `on-stop.sh` | Every response end, cloud sessions only | Runs `scripts/check.sh`; when it fails, sends Claude back to fix it, up to three tries |
 
 ### Context Resilience
 

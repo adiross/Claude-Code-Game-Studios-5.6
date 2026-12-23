@@ -17,7 +17,8 @@
 2. **Check for existing test infrastructure**:
    - Glob `tests/` — does the directory exist?
    - Glob `tests/unit/` and `tests/integration/` — do subdirectories exist?
-   - Glob `.github/workflows/` — does a CI workflow file exist?
+   - Glob `.github/workflows/` — does a CI workflow file exist? Leave out
+     `framework-checks.yml`: it checks the studio files, not the game
    - Glob `addons/gdUnit4/bin/GdUnitCmdTool.gd` (Godot — note the capital U) or
      `Assets/Tests/EditMode/` (Unity) or `Source/*/Private/Tests/` (Unreal) or
      `package.json` and `playwright.config.ts` (Web) for

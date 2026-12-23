@@ -1,0 +1,21 @@
+# Checks the studio framework (skills, agents, hooks, docs) on every PR.
+# The game's own tests are separate: /test-setup writes tests.yml for them.
+name: Framework checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  framework-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/check.sh
